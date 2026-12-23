@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting Made Simple — Learn Accounting, Auditing, Tax & IFRS</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#0F2A4A',
+                        primary: '#1E40AF',
+                        accent: '#2563EB',
+                        ice: '#EFF6FF',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle blue-and-white grid background for the Hero section */
+        .hero-grid-bg {
+            background-color: #FFFFFF;
+            background-image:
+                linear-gradient(to right, rgba(30, 64, 175, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 64, 175, 0.06) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+        .dark .hero-grid-bg {
+            background-color: #000000;
+            background-image:
+                linear-gradient(to right, rgba(59, 130, 246, 0.14) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.14) 1px, transparent 1px);
+        }
+        /* Smooth accordion animation */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.25s ease;
+            opacity: 0;
+        }
+        .accordion-item.open .accordion-content {
+            max-height: 900px;
+            opacity: 1;
+        }
+        .accordion-chevron {
+            transition: transform 0.25s ease;
+        }
+        .accordion-item.open .accordion-chevron {
+            transform: rotate(180deg);
+        }
+        /* Page view fade transition */
+        .page-view {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <script>
+        // Apply saved theme immediately before first paint to prevent flash
+        (function() {
+            const savedTheme = localStorage.getItem('ams-theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            }
+        })();
+    </script>
+</head>
+<body class="font-sans bg-white dark:bg-black text-slate-800 dark:text-slate-100 antialiased overflow-x-hidden flex flex-col min-h-screen transition-colors duration-200">
+
+    <!-- ==================== STICKY NAVBAR ==================== -->
+    <header class="sticky top-0 z-50 bg-white/95 dark:bg-black/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-2">
+                <!-- Brand Logo -->
+                <button type="button" onclick="navigateTo('home')" class="flex items-center gap-2 shrink-0 text-left focus:outline-none">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#0F2A4A] to-[#2563EB] flex items-center justify-center text-white shadow-sm">
+                        <i data-lucide="calculator" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-display font-extrabold text-base lg:text-lg text-[#0F2A4A] dark:text-white tracking-tight whitespace-nowrap">
+                        Accounting <span class="text-[#2563EB] dark:text-blue-400">Made Simple</span>
+                    </span>
+                </button>
+
+                <!-- Desktop Navigation (All 7 Links Inline starting at 768px / md:) -->
+                <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1 lg:gap-1.5 flex-nowrap">
+                    <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link px-2 lg:px-3 py-1.5 rounded-lg text-[11px] lg:text-sm font-semibold whitespace-nowrap transition-colors">Home</button>
+                    <button type="button" onclick="navigateTo('about')" data-nav="about" class="nav-link px-2 lg:px-3 py-1.5 rounded-lg text-[11px] lg:text-sm font-semibold whitespace-nowrap transition-colors">About Us</button>
+                    <button type="button" onclick="navigateTo('accounting')" data-nav="accounting" class="nav-link px-2 lg:px-3 py-1.5 rounded-lg text-[11px] lg:text-sm font-semibold whitespace-nowrap transition-colors">Accounting Tutorials</button>
+                    <button type="button" onclick="navigateTo('auditing')" data-nav="auditing" class="nav-link px-2 lg:px-3 py-1.5 rounded-lg text-[11px] lg:text-sm font-semibold whitespace-nowrap transition-colors">Auditing Tutorials</button>
+                    <button type="button" onclick="navigateTo('taxation')" data-nav="taxation" class="nav-link px-2 lg:px-3 py-1.5 rounded-lg text-[11px] lg:text-sm font-semibold whitespace-nowrap transition-colors">Taxation</button>
+                    <button type="button" onclick="navigateTo('resources')" data-nav="resources" class="nav-link px-2 lg:px-3 py-1.5 rounded-lg text-[11px] lg:text-sm font-semibold whitespace-nowrap transition-colors">Free Learning Resources</button>
+                    <button type="button" onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-2 lg:px-3 py-1.5 rounded-lg text-[11px] lg:text-sm font-semibold whitespace-nowrap transition-colors">Contact Us</button>
+                </nav>
+
+                <!-- Right Controls: Theme Toggle + Mobile Hamburger -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" aria-label="Toggle Dark Mode" title="Toggle Light / Dark Mode" class="inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-zinc-900 text-[#0F2A4A] dark:text-amber-300 hover:bg-[#EFF6FF] dark:hover:bg-zinc-800 transition-colors">
+                        <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 sm:w-5 sm:h-5 dark:hidden"></i>
+                        <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block"></i>
+                    </button>
+
+                    <!-- Mobile Hamburger Button (<768px) -->
+                    <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-[#0F2A4A] dark:text-slate-100 hover:bg-[#EFF6FF] dark:hover:bg-zinc-800 transition-colors">
+                        <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+                        <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white dark:bg-zinc-950 border-t border-slate-200 dark:border-slate-800 shadow-lg">
+            <div class="px-4 py-3 space-y-1">
+                <button type="button" onclick="navigateTo('home')" data-nav-mobile="home" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">Home</button>
+                <button type="button" onclick="navigateTo('about')" data-nav-mobile="about" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">About Us</button>
+                <button type="button" onclick="navigateTo('accounting')" data-nav-mobile="accounting" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">Accounting Tutorials</button>
+                <button type="button" onclick="navigateTo('auditing')" data-nav-mobile="auditing" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">Auditing Tutorials</button>
+                <button type="button" onclick="navigateTo('taxation')" data-nav-mobile="taxation" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">Taxation</button>
+                <button type="button" onclick="navigateTo('resources')" data-nav-mobile="resources" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">Free Learning Resources</button>
+                <button type="button" onclick="navigateTo('contact')" data-nav-mobile="contact" class="mobile-nav-link w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors">Contact Us</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-grow">
+
+        <!-- ==================== PAGE 1: HOME ==================== -->
+        <section id="page-home" class="page-view active">
+            <!-- Hero Section -->
+            <div class="hero-grid-bg border-b border-slate-200 dark:border-slate-800 transition-colors duration-200">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+                    <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        <!-- Hero Left -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#1E40AF] dark:text-blue-300 text-xs font-bold uppercase tracking-wider">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Free Accounting Education
+                            </span>
+                            <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#0F2A4A] dark:text-white leading-[1.12] tracking-tight">
+                                Learn Accounting, Auditing, Tax &amp; IFRS — <span class="text-[#2563EB] dark:text-blue-400">Made Simple</span>
+                            </h1>
+                            <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
+                                No confusing jargon or heavy textbooks. We explain money, records, audits, and taxes using everyday stories like bakeries, coffee shops, and simple checklists.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-3 pt-2">
+                                <button type="button" onclick="navigateTo('accounting')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#1E40AF] hover:bg-[#0F2A4A] dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-semibold text-sm shadow-md shadow-blue-900/15 transition-all">
+                                    Start Learning Free <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" onclick="navigateTo('resources')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white dark:bg-zinc-900 hover:bg-[#EFF6FF] dark:hover:bg-zinc-800 text-[#1E40AF] dark:text-blue-300 border border-blue-200 dark:border-slate-700 font-semibold text-sm transition-all">
+                                    <i data-lucide="download" class="w-4 h-4"></i> Explore Resources
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hero Right: Live Accounting Equation Quick-Check -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl shadow-blue-950/5 dark:shadow-none p-6 sm:p-7 space-y-5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">Live Interactive Tool</span>
+                                        <h2 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">Accounting Equation Quick-Check</h2>
+                                    </div>
+                                    <div class="w-10 h-10 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center shrink-0">
+                                        <i data-lucide="scale" class="w-5 h-5"></i>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Edit the numbers below to check if <strong>Assets = Liabilities + Equity</strong>.</p>
+
+                                <div class="space-y-3">
+                                    <div>
+                                        <label for="eq-assets" class="block text-xs font-semibold text-[#0F2A4A] dark:text-slate-200 mb-1">Assets (What you own) — ₦</label>
+                                        <input id="eq-assets" type="number" value="500000" oninput="checkEquation()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-black text-sm font-semibold text-[#0F2A4A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-[#2563EB]">
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label for="eq-liabilities" class="block text-xs font-semibold text-[#0F2A4A] dark:text-slate-200 mb-1">Liabilities (You owe)</label>
+                                            <input id="eq-liabilities" type="number" value="150000" oninput="checkEquation()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-black text-sm font-semibold text-[#0F2A4A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-[#2563EB]">
+                                        </div>
+                                        <div>
+                                            <label for="eq-equity" class="block text-xs font-semibold text-[#0F2A4A] dark:text-slate-200 mb-1">Equity (Yours)</label>
+                                            <input id="eq-equity" type="number" value="350000" oninput="checkEquation()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-black text-sm font-semibold text-[#0F2A4A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB] focus:border-[#2563EB]">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="eq-result" class="rounded-xl p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-between gap-3">
+                                    <div>
+                                        <div id="eq-status" class="text-sm font-bold text-emerald-800 dark:text-emerald-300">Balanced!</div>
+                                        <div id="eq-summary" class="text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-0.5">₦500,000 = ₦150,000 + ₦350,000</div>
+                                    </div>
+                                    <i id="eq-icon" data-lucide="check-circle-2" class="w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Bar -->
+            <div class="bg-[#EFF6FF] dark:bg-zinc-950 border-b border-blue-100 dark:border-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#1E40AF] dark:text-blue-400">50+</div>
+                            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium mt-1">Simple Lessons</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#1E40AF] dark:text-blue-400">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium mt-1">Free Forever</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#1E40AF] dark:text-blue-400">10+</div>
+                            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium mt-1">Cheat Sheets</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#1E40AF] dark:text-blue-400">0</div>
+                            <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-medium mt-1">Confusing Jargon</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-Life Example: Mama Tunde's Bakery -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 text-xs font-bold uppercase tracking-wider mb-2">Real-Life Example</span>
+                            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0F2A4A] dark:text-white">Mama Tunde’s Bakery in 1 Minute</h2>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mt-1 max-w-2xl">See how everyday bakery items map straight to simple accounting words—no textbook required.</p>
+                        </div>
+                        <button type="button" onclick="navigateTo('accounting')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] dark:text-blue-400 hover:underline shrink-0">
+                            Read Full Accounting Lessons <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                        <div class="rounded-2xl bg-[#EFF6FF] dark:bg-zinc-800/80 border border-blue-100 dark:border-slate-700 p-4">
+                            <div class="w-9 h-9 rounded-lg bg-white dark:bg-zinc-900 text-[#1E40AF] dark:text-blue-400 flex items-center justify-center mb-3 shadow-sm"><i data-lucide="package" class="w-5 h-5"></i></div>
+                            <div class="text-[11px] font-bold uppercase text-[#2563EB] dark:text-blue-400">Inventory (Asset)</div>
+                            <div class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white mt-0.5">Flour &amp; Sugar</div>
+                            <div class="text-sm font-semibold text-slate-700 dark:text-slate-300 mt-1">₦80,000</div>
+                        </div>
+                        <div class="rounded-2xl bg-[#EFF6FF] dark:bg-zinc-800/80 border border-blue-100 dark:border-slate-700 p-4">
+                            <div class="w-9 h-9 rounded-lg bg-white dark:bg-zinc-900 text-[#1E40AF] dark:text-blue-400 flex items-center justify-center mb-3 shadow-sm"><i data-lucide="flame" class="w-5 h-5"></i></div>
+                            <div class="text-[11px] font-bold uppercase text-[#2563EB] dark:text-blue-400">Equipment (Asset)</div>
+                            <div class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white mt-0.5">Bakery Oven</div>
+                            <div class="text-sm font-semibold text-slate-700 dark:text-slate-300 mt-1">₦320,000</div>
+                        </div>
+                        <div class="rounded-2xl bg-[#EFF6FF] dark:bg-zinc-800/80 border border-blue-100 dark:border-slate-700 p-4">
+                            <div class="w-9 h-9 rounded-lg bg-white dark:bg-zinc-900 text-[#1E40AF] dark:text-blue-400 flex items-center justify-center mb-3 shadow-sm"><i data-lucide="wallet" class="w-5 h-5"></i></div>
+                            <div class="text-[11px] font-bold uppercase text-[#2563EB] dark:text-blue-400">Cash (Asset)</div>
+                            <div class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white mt-0.5">Cash in Till</div>
+                            <div class="text-sm font-semibold text-slate-700 dark:text-slate-300 mt-1">₦100,000</div>
+                        </div>
+                        <div class="rounded-2xl bg-slate-50 dark:bg-amber-950/30 border border-slate-200 dark:border-amber-800/50 p-4">
+                            <div class="w-9 h-9 rounded-lg bg-white dark:bg-zinc-900 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3 shadow-sm"><i data-lucide="landmark" class="w-5 h-5"></i></div>
+                            <div class="text-[11px] font-bold uppercase text-amber-700 dark:text-amber-400">Liability (Owed)</div>
+                            <div class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white mt-0.5">Bank Loan</div>
+                            <div class="text-sm font-semibold text-slate-700 dark:text-slate-300 mt-1">₦150,000</div>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 p-4">
+                            <div class="w-9 h-9 rounded-lg bg-white dark:bg-zinc-900 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3 shadow-sm"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
+                            <div class="text-[11px] font-bold uppercase text-emerald-700 dark:text-emerald-400">Monthly Profit</div>
+                            <div class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white mt-0.5">Bread Kept</div>
+                            <div class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 mt-1">₦120,000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Subjects Grid (5 Cards) -->
+            <div class="bg-[#EFF6FF]/60 dark:bg-zinc-950 border-t border-slate-200 dark:border-slate-800 py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">Core Subjects</span>
+                        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#0F2A4A] dark:text-white mt-2">Everything You Need, Explained Simply</h2>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div onclick="navigateTo('accounting')" class="cursor-pointer group bg-white dark:bg-zinc-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all flex flex-col">
+                            <div class="w-12 h-12 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center mb-4 group-hover:bg-[#1E40AF] group-hover:text-white transition-colors"><i data-lucide="book-open" class="w-6 h-6"></i></div>
+                            <h3 class="font-display text-xl font-bold text-[#0F2A4A] dark:text-white">Accounting</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 flex-grow">Record money coming in and going out so you always know if a business made a profit.</p>
+                            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] dark:text-blue-400">Open Lessons <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                        </div>
+                        <div onclick="navigateTo('auditing')" class="cursor-pointer group bg-white dark:bg-zinc-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all flex flex-col">
+                            <div class="w-12 h-12 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center mb-4 group-hover:bg-[#1E40AF] group-hover:text-white transition-colors"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+                            <h3 class="font-display text-xl font-bold text-[#0F2A4A] dark:text-white">Auditing</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 flex-grow">See how auditors check receipts and records like a referee checking the scoreboard.</p>
+                            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] dark:text-blue-400">Explore Auditing <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                        </div>
+                        <div onclick="navigateTo('taxation')" class="cursor-pointer group bg-white dark:bg-zinc-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all flex flex-col">
+                            <div class="w-12 h-12 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center mb-4 group-hover:bg-[#1E40AF] group-hover:text-white transition-colors"><i data-lucide="percent" class="w-6 h-6"></i></div>
+                            <h3 class="font-display text-xl font-bold text-[#0F2A4A] dark:text-white">Taxation</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 flex-grow">Understand VAT, Personal Income Tax, and Company Tax with a live interactive estimator.</p>
+                            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] dark:text-blue-400">Try Tax Calculator <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                        </div>
+                        <div onclick="navigateTo('accounting')" class="cursor-pointer group bg-white dark:bg-zinc-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all flex flex-col">
+                            <div class="w-12 h-12 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center mb-4 group-hover:bg-[#1E40AF] group-hover:text-white transition-colors"><i data-lucide="globe" class="w-6 h-6"></i></div>
+                            <h3 class="font-display text-xl font-bold text-[#0F2A4A] dark:text-white">IFRS</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 flex-grow">Global accounting rules explained in plain English so every country reads the same report.</p>
+                            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] dark:text-blue-400">Read Intro to IFRS <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                        </div>
+                        <div onclick="navigateTo('accounting')" class="cursor-pointer group bg-white dark:bg-zinc-900 rounded-2xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-blue-300 dark:hover:border-blue-600 transition-all flex flex-col">
+                            <div class="w-12 h-12 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center mb-4 group-hover:bg-[#1E40AF] group-hover:text-white transition-colors"><i data-lucide="bar-chart-3" class="w-6 h-6"></i></div>
+                            <h3 class="font-display text-xl font-bold text-[#0F2A4A] dark:text-white">Financial Management</h3>
+                            <p class="text-slate-600 dark:text-slate-400 text-sm mt-2 flex-grow">Practical habits for budgeting cash, managing bills, and choosing smart investments.</p>
+                            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#2563EB] dark:text-blue-400">Learn Cash Basics <i data-lucide="arrow-right" class="w-4 h-4"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2: ABOUT US ==================== -->
+        <section id="page-about" class="page-view">
+            <!-- Mission Banner -->
+            <div class="bg-[#0F2A4A] dark:bg-zinc-950 dark:border-b dark:border-slate-800 text-white py-16">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white/10 text-blue-200 text-xs font-bold uppercase tracking-wider">About Us</span>
+                    <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">Making Money Rules Easy for Everyone</h1>
+                    <p class="text-blue-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                        Accounting Made Simple was built because too many students and small business owners get scared away by big words. Our promise is simple: if a 12-year-old can’t understand the explanation, we rewrite it.
+                    </p>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
+                <!-- 4-Step How We Teach Timeline -->
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">Our Method</span>
+                        <h2 class="font-display text-3xl font-extrabold text-[#0F2A4A] dark:text-white mt-2">How We Teach in 4 Simple Steps</h2>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <span class="w-10 h-10 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 font-display font-extrabold flex items-center justify-center mb-4">1</span>
+                            <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">Start with a Story</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">We begin with everyday scenes like buying flour, selling bread, or paying rent.</p>
+                        </div>
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <span class="w-10 h-10 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 font-display font-extrabold flex items-center justify-center mb-4">2</span>
+                            <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">Explain the Word</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">We translate terms like “Asset” or “Depreciation” into one short, friendly sentence.</p>
+                        </div>
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <span class="w-10 h-10 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 font-display font-extrabold flex items-center justify-center mb-4">3</span>
+                            <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">Show the Numbers</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">We walk through clean, small numbers so you can check the math in your head.</p>
+                        </div>
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+                            <span class="w-10 h-10 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 font-display font-extrabold flex items-center justify-center mb-4">4</span>
+                            <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">Practice Safely</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">Try our live calculators, checklists, and cheat sheets with zero pressure.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meet the Educators (3 Mock Profiles) -->
+                <div>
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">Our Team</span>
+                        <h2 class="font-display text-3xl font-extrabold text-[#0F2A4A] dark:text-white mt-2">Meet the Educators</h2>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-7 text-center shadow-sm space-y-3">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-[#0F2A4A] to-[#2563EB] text-white font-display font-bold text-xl flex items-center justify-center">AO</div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">Adewale Okafor</h3>
+                                <p class="text-xs font-semibold text-[#2563EB] dark:text-blue-400">Lead Accounting Tutor</p>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Has spent 10 years turning intimidating ledger books into simple stories for university students and shop owners.</p>
+                        </div>
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-7 text-center shadow-sm space-y-3">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-[#1E40AF] to-[#0284C7] text-white font-display font-bold text-xl flex items-center justify-center">ZB</div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">Zainab Bello</h3>
+                                <p class="text-xs font-semibold text-[#2563EB] dark:text-blue-400">Audit &amp; Tax Specialist</p>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Loves breaking down VAT, tax deadlines, and internal controls so beginners feel confident instead of stressed.</p>
+                        </div>
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-7 text-center shadow-sm space-y-3">
+                            <div class="w-16 h-16 mx-auto rounded-full bg-gradient-to-br from-[#0F2A4A] to-[#1E40AF] text-white font-display font-bold text-xl flex items-center justify-center">CE</div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">Chidi Eze</h3>
+                                <p class="text-xs font-semibold text-[#2563EB] dark:text-blue-400">IFRS &amp; Finance Guide</p>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-400">Turns 100-page global accounting standards into crisp one-page cheat sheets anyone can read on a phone.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beginner FAQ Accordion -->
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="font-display text-3xl font-extrabold text-[#0F2A4A] dark:text-white text-center mb-8">Beginner FAQ</h2>
+                    <div class="space-y-3">
+                        <div class="accordion-item open bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left gap-3">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">Do I need to be good at math?</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">Not at all! Accounting uses basic adding, subtracting, multiplying, and dividing—the same math you use when shopping at the market.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left gap-3">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">Is Accounting Made Simple really free?</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">Yes! All lessons, interactive calculators, checklists, and cheat sheets on this site are 100% free to use anytime.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left gap-3">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">What is IFRS in simple terms?</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">Think of IFRS like football rules used worldwide. It’s a shared rulebook so companies in Nigeria, the UK, and Canada prepare financial reports the same way.</p>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                            <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left gap-3">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">Who are these lessons made for?</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                            <div class="accordion-content">
+                                <p class="px-6 pb-5 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800 pt-3">Students, entrepreneurs, freelancers, and anyone who wants to finally understand financial statements without falling asleep.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: ACCOUNTING TUTORIALS ==================== -->
+        <section id="page-accounting" class="page-view">
+            <div class="bg-[#EFF6FF] dark:bg-zinc-950 border-b border-blue-100 dark:border-slate-800 py-12">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">Accounting Tutorials</span>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#0F2A4A] dark:text-white">8 Plain-English Accounting Lessons</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">Tick off each lesson as you read it to track your progress.</p>
+                </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <!-- Progress Tracker -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-2">
+                    <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-[#0F2A4A] dark:text-white">
+                        <span>Your Accounting Progress</span>
+                        <span id="lesson-progress-text">1 / 8 Completed (13%)</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+                        <div id="lesson-progress-bar" class="h-full bg-[#2563EB] rounded-full transition-all duration-300" style="width: 13%"></div>
+                    </div>
+                </div>
+
+                <!-- 8 Expandable Lessons -->
+                <div class="space-y-3" id="accounting-lessons">
+                    <div class="accordion-item open bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <div class="flex items-center px-5 py-4 gap-3">
+                            <input type="checkbox" checked onchange="updateLessonProgress()" class="lesson-check w-4 h-4 accent-[#2563EB] cursor-pointer shrink-0">
+                            <button type="button" onclick="toggleAccordion(this)" class="flex-grow flex items-center justify-between text-left gap-2">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">1. What is Accounting?</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">Accounting is simply keeping a neat diary of money. Every time cash comes in (sales) or goes out (rent, flour), you write it down so you know whether you are winning or losing money.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <div class="flex items-center px-5 py-4 gap-3">
+                            <input type="checkbox" onchange="updateLessonProgress()" class="lesson-check w-4 h-4 accent-[#2563EB] cursor-pointer shrink-0">
+                            <button type="button" onclick="toggleAccordion(this)" class="flex-grow flex items-center justify-between text-left gap-2">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">2. Assets vs Liabilities</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400"><strong>Assets</strong> put money in your pocket (cash, oven, delivery bike). <strong>Liabilities</strong> are promises to pay money later (bank loan, unpaid supplier bill).</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <div class="flex items-center px-5 py-4 gap-3">
+                            <input type="checkbox" onchange="updateLessonProgress()" class="lesson-check w-4 h-4 accent-[#2563EB] cursor-pointer shrink-0">
+                            <button type="button" onclick="toggleAccordion(this)" class="flex-grow flex items-center justify-between text-left gap-2">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">3. Debit &amp; Credit Made Easy</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">Think of <strong>DEAD CLIC</strong>: <strong>D</strong>ebits increase <strong>E</strong>xpenses, <strong>A</strong>ssets, and <strong>D</strong>rawings. <strong>C</strong>redits increase <strong>L</strong>iabilities, <strong>I</strong>ncome, and <strong>C</strong>apital.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <div class="flex items-center px-5 py-4 gap-3">
+                            <input type="checkbox" onchange="updateLessonProgress()" class="lesson-check w-4 h-4 accent-[#2563EB] cursor-pointer shrink-0">
+                            <button type="button" onclick="toggleAccordion(this)" class="flex-grow flex items-center justify-between text-left gap-2">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">4. The Balance Sheet</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">A snapshot of one single day showing everything you own (Assets), everything you owe (Liabilities), and what’s left for the owner (Equity).</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <div class="flex items-center px-5 py-4 gap-3">
+                            <input type="checkbox" onchange="updateLessonProgress()" class="lesson-check w-4 h-4 accent-[#2563EB] cursor-pointer shrink-0">
+                            <button type="button" onclick="toggleAccordion(this)" class="flex-grow flex items-center justify-between text-left gap-2">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">5. Income Statement (Profit &amp; Loss)</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">One simple formula: <strong>Total Sales − Total Expenses = Profit (or Loss)</strong>. It covers a period of time, like one month or one year.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <div class="flex items-center px-5 py-4 gap-3">
+                            <input type="checkbox" onchange="updateLessonProgress()" class="lesson-check w-4 h-4 accent-[#2563EB] cursor-pointer shrink-0">
+                            <button type="button" onclick="toggleAccordion(this)" class="flex-grow flex items-center justify-between text-left gap-2">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">6. Cash Flow Basics</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">Profit is NOT the same as cash! If you sell bread on credit today, you earned a sale, but your cash box is still empty until the customer pays.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <div class="flex items-center px-5 py-4 gap-3">
+                            <input type="checkbox" onchange="updateLessonProgress()" class="lesson-check w-4 h-4 accent-[#2563EB] cursor-pointer shrink-0">
+                            <button type="button" onclick="toggleAccordion(this)" class="flex-grow flex items-center justify-between text-left gap-2">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">7. Intro to IFRS</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">International Financial Reporting Standards (IFRS) make sure a company’s report in Abuja can be understood easily by an investor in London.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <div class="flex items-center px-5 py-4 gap-3">
+                            <input type="checkbox" onchange="updateLessonProgress()" class="lesson-check w-4 h-4 accent-[#2563EB] cursor-pointer shrink-0">
+                            <button type="button" onclick="toggleAccordion(this)" class="flex-grow flex items-center justify-between text-left gap-2">
+                                <span class="font-display font-bold text-[#0F2A4A] dark:text-white">8. Financial Management Basics</span>
+                                <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 shrink-0"></i>
+                            </button>
+                        </div>
+                        <div class="accordion-content">
+                            <p class="px-5 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">Always keep a small cash buffer for emergencies, track your monthly budget, and only borrow money for things that help you earn more income.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filterable Journal Entry Cheat Table -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 class="font-display font-bold text-xl text-[#0F2A4A] dark:text-white">Journal Entry Cheat Table</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Click a filter to see how everyday transactions are recorded.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="filterJournal('All')" data-jfilter="All" class="j-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1E40AF] text-white transition-colors">All</button>
+                            <button type="button" onclick="filterJournal('Sales')" data-jfilter="Sales" class="j-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">Sales</button>
+                            <button type="button" onclick="filterJournal('Expenses')" data-jfilter="Expenses" class="j-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">Expenses</button>
+                            <button type="button" onclick="filterJournal('Assets')" data-jfilter="Assets" class="j-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">Assets</button>
+                            <button type="button" onclick="filterJournal('Loans')" data-jfilter="Loans" class="j-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">Loans</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                            <thead>
+                                <tr class="bg-[#EFF6FF] dark:bg-zinc-800 text-[#0F2A4A] dark:text-slate-100 font-semibold">
+                                    <th class="p-3 rounded-tl-xl">Everyday Transaction</th>
+                                    <th class="p-3">Debit (Dr)</th>
+                                    <th class="p-3">Credit (Cr)</th>
+                                    <th class="p-3 rounded-tr-xl">Plain-English Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody id="journal-tbody" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 4: AUDITING TUTORIALS ==================== -->
+        <section id="page-auditing" class="page-view">
+            <div class="bg-[#EFF6FF] dark:bg-zinc-950 border-b border-blue-100 dark:border-slate-800 py-12">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">Auditing Tutorials</span>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#0F2A4A] dark:text-white">Auditing: Like a Referee Checking the Scoreboard</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">An auditor doesn’t run the business—they double-check receipts, bank balances, and rules to confirm the financial story is honest and fair.</p>
+                </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <!-- Interactive 5-Step Auditing Checklist -->
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="font-display font-bold text-xl text-[#0F2A4A] dark:text-white">Interactive 5-Step Auditing Checklist</h2>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Check off each step as you learn the audit flow.</p>
+                        </div>
+                        <span id="audit-progress-text" class="text-xs font-bold text-[#1E40AF] dark:text-blue-300 bg-[#EFF6FF] dark:bg-blue-950/60 px-3 py-1 rounded-full self-start">0 / 5 Done</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+                        <div id="audit-progress-bar" class="h-full bg-[#1E40AF] dark:bg-blue-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div class="space-y-2.5 text-sm">
+                        <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/70 hover:bg-[#EFF6FF] dark:hover:bg-zinc-800 cursor-pointer transition-colors">
+                            <input type="checkbox" onchange="updateAuditProgress()" class="audit-check mt-0.5 w-4 h-4 accent-[#1E40AF]">
+                            <span><strong>Step 1: Plan the Audit</strong> — Understand what the business sells and where mistakes could happen.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/70 hover:bg-[#EFF6FF] dark:hover:bg-zinc-800 cursor-pointer transition-colors">
+                            <input type="checkbox" onchange="updateAuditProgress()" class="audit-check mt-0.5 w-4 h-4 accent-[#1E40AF]">
+                            <span><strong>Step 2: Check Internal Controls</strong> — Confirm one person isn’t handling cash AND approving receipts alone.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/70 hover:bg-[#EFF6FF] dark:hover:bg-zinc-800 cursor-pointer transition-colors">
+                            <input type="checkbox" onchange="updateAuditProgress()" class="audit-check mt-0.5 w-4 h-4 accent-[#1E40AF]">
+                            <span><strong>Step 3: Inspect Receipts (Vouching)</strong> — Match sales and expense entries to real paper or digital receipts.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/70 hover:bg-[#EFF6FF] dark:hover:bg-zinc-800 cursor-pointer transition-colors">
+                            <input type="checkbox" onchange="updateAuditProgress()" class="audit-check mt-0.5 w-4 h-4 accent-[#1E40AF]">
+                            <span><strong>Step 4: Count Physical Items</strong> — Count actual cash in the till and bags of flour in the store.</span>
+                        </label>
+                        <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/70 hover:bg-[#EFF6FF] dark:hover:bg-zinc-800 cursor-pointer transition-colors">
+                            <input type="checkbox" onchange="updateAuditProgress()" class="audit-check mt-0.5 w-4 h-4 accent-[#1E40AF]">
+                            <span><strong>Step 5: Write the Audit Report</strong> — Give a clear opinion (Clean, Qualified, Adverse, or Disclaimer).</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Red Flags vs Good Signs -->
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800/60 rounded-2xl p-6 space-y-3">
+                        <div class="flex items-center gap-2 text-rose-700 dark:text-rose-400 font-display font-bold text-lg">
+                            <i data-lucide="alert-triangle" class="w-5 h-5"></i> Red Flags (Watch Out!)
+                        </div>
+                        <ul class="space-y-2 text-sm text-rose-900 dark:text-rose-200">
+                            <li class="flex items-start gap-2"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 shrink-0"></i> Missing receipts for large cash expenses.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 shrink-0"></i> One person collects cash, records it, and keeps the keys.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="x-circle" class="w-4 h-4 mt-0.5 shrink-0"></i> Bank statement doesn’t match the cash book.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 rounded-2xl p-6 space-y-3">
+                        <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-display font-bold text-lg">
+                            <i data-lucide="check-check" class="w-5 h-5"></i> Good Signs (Healthy!)
+                        </div>
+                        <ul class="space-y-2 text-sm text-emerald-900 dark:text-emerald-200">
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 shrink-0"></i> Neat, numbered receipts filed by date.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 shrink-0"></i> Duties split between two different people.</li>
+                            <li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 mt-0.5 shrink-0"></i> Monthly bank reconciliations done on time.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 4 Simple Auditing Lesson Accordions -->
+                <div class="space-y-3">
+                    <h2 class="font-display font-bold text-xl text-[#0F2A4A] dark:text-white">Quick Auditing Lessons</h2>
+                    <div class="accordion-item open bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left"><span class="font-display font-bold text-[#0F2A4A] dark:text-white">1. Internal vs External Audit</span><i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400"></i></button>
+                        <div class="accordion-content"><p class="px-6 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">Internal auditors work inside the company to help improve habits. External auditors are independent outsiders who confirm the year-end report is fair.</p></div>
+                    </div>
+                    <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left"><span class="font-display font-bold text-[#0F2A4A] dark:text-white">2. What is Materiality?</span><i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400"></i></button>
+                        <div class="accordion-content"><p class="px-6 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">A ₦50 missing receipt in a ₦100 million company won’t change anyone’s decision—it’s not “material.” A ₦10 million error definitely is!</p></div>
+                    </div>
+                    <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left"><span class="font-display font-bold text-[#0F2A4A] dark:text-white">3. Audit Evidence (Proof)</span><i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400"></i></button>
+                        <div class="accordion-content"><p class="px-6 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">Auditors don’t just take someone’s word for it—they ask for bank statements, supplier invoices, and signed delivery notes.</p></div>
+                    </div>
+                    <div class="accordion-item bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                        <button type="button" onclick="toggleAccordion(this)" class="w-full px-6 py-4 flex items-center justify-between text-left"><span class="font-display font-bold text-[#0F2A4A] dark:text-white">4. The 4 Audit Opinions</span><i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400"></i></button>
+                        <div class="accordion-content"><p class="px-6 pb-5 pt-2 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400"><strong>Clean (Unmodified):</strong> All good! <strong>Qualified:</strong> Mostly good, one small issue. <strong>Adverse:</strong> Big errors found. <strong>Disclaimer:</strong> Not enough records to decide.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 5: TAXATION ==================== -->
+        <section id="page-taxation" class="page-view">
+            <div class="bg-[#EFF6FF] dark:bg-zinc-950 border-b border-blue-100 dark:border-slate-800 py-12">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">Taxation</span>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#0F2A4A] dark:text-white">Taxes Explained Without the Headache</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">Learn the 4 main types of tax and test real numbers with our live Tax / VAT Estimator.</p>
+                </div>
+            </div>
+
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <!-- 4 Plain-English Tax Cards -->
+                <div class="grid sm:grid-cols-2 gap-6">
+                    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-2">
+                        <span class="px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 text-xs font-bold">Personal</span>
+                        <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">Personal Income Tax (PIT)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Tax paid by individuals from salaries or side-business income—usually deducted monthly by your employer (PAYE).</p>
+                    </div>
+                    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-2">
+                        <span class="px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 text-xs font-bold">Business</span>
+                        <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">Company Income Tax (CIT)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Tax paid by registered companies on their <em>profit</em> (sales minus allowed expenses), not on their total sales.</p>
+                    </div>
+                    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-2">
+                        <span class="px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 text-xs font-bold">Consumption</span>
+                        <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">VAT / Sales Tax</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">A small percentage (e.g., 7.5%) added when you buy taxable goods or services. The seller collects it and remits it to the government.</p>
+                    </div>
+                    <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-2">
+                        <span class="px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 text-xs font-bold">Advance Tax</span>
+                        <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">Withholding Tax (WHT)</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">An advance slice of tax held back when a company pays a contractor or landlord, which counts as a credit later.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Tax / VAT Estimator -->
+                <div class="bg-white dark:bg-zinc-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-md p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">Interactive Tool</span>
+                            <h2 class="font-display font-extrabold text-2xl text-[#0F2A4A] dark:text-white">Live Tax / VAT Estimator</h2>
+                        </div>
+                        <!-- Currency Toggle -->
+                        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-zinc-800 p-1 self-start">
+                            <button type="button" onclick="setCurrency('₦')" id="curr-ngn" class="px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-zinc-950 text-[#0F2A4A] dark:text-white shadow-sm">₦ NGN</button>
+                            <button type="button" onclick="setCurrency('$')" id="curr-usd" class="px-3 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300">$ USD</button>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 items-start">
+                        <!-- Controls -->
+                        <div class="space-y-5">
+                            <div>
+                                <label for="tax-amount" class="block text-xs font-bold text-[#0F2A4A] dark:text-slate-200 mb-1.5">Enter Amount (<span class="tax-curr-symbol">₦</span>)</label>
+                                <input id="tax-amount" type="number" value="100000" min="0" oninput="calculateTax()" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-black text-base font-bold text-[#0F2A4A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+                                <div class="flex flex-wrap gap-2 mt-2.5">
+                                    <button type="button" onclick="setTaxAmount(10000)" class="px-3 py-1 rounded-lg bg-[#EFF6FF] dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-[#1E40AF] dark:text-blue-300 text-xs font-semibold">10,000</button>
+                                    <button type="button" onclick="setTaxAmount(50000)" class="px-3 py-1 rounded-lg bg-[#EFF6FF] dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-[#1E40AF] dark:text-blue-300 text-xs font-semibold">50,000</button>
+                                    <button type="button" onclick="setTaxAmount(100000)" class="px-3 py-1 rounded-lg bg-[#EFF6FF] dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-[#1E40AF] dark:text-blue-300 text-xs font-semibold">100,000</button>
+                                    <button type="button" onclick="setTaxAmount(500000)" class="px-3 py-1 rounded-lg bg-[#EFF6FF] dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 text-[#1E40AF] dark:text-blue-300 text-xs font-semibold">500,000</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-center mb-1.5">
+                                    <label for="tax-rate" class="text-xs font-bold text-[#0F2A4A] dark:text-slate-200">Tax Rate (%)</label>
+                                    <span id="tax-rate-display" class="text-sm font-extrabold text-[#2563EB] dark:text-blue-400">7.5%</span>
+                                </div>
+                                <input id="tax-rate" type="range" min="0" max="30" step="0.5" value="7.5" oninput="calculateTax()" class="w-full accent-[#2563EB] cursor-pointer">
+                            </div>
+
+                            <!-- Exclusive / Inclusive Toggle -->
+                            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 dark:bg-zinc-800">
+                                <button type="button" id="mode-exclusive" onclick="setTaxMode('exclusive')" class="py-2.5 px-3 rounded-lg text-xs font-bold bg-[#1E40AF] text-white transition-colors">Tax Exclusive (Add Tax)</button>
+                                <button type="button" id="mode-inclusive" onclick="setTaxMode('inclusive')" class="py-2.5 px-3 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#0F2A4A] dark:hover:text-white transition-colors">Tax Inclusive (Extract)</button>
+                            </div>
+                        </div>
+
+                        <!-- Live Breakdown Output -->
+                        <div class="rounded-2xl bg-[#EFF6FF] dark:bg-zinc-800/70 border border-blue-200 dark:border-slate-700 p-6 space-y-4">
+                            <div class="flex justify-between items-center text-sm text-slate-600 dark:text-slate-300">
+                                <span>Net Amount (Before Tax)</span>
+                                <span id="tax-net" class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">₦100,000.00</span>
+                            </div>
+                            <div class="flex justify-between items-center text-sm text-slate-600 dark:text-slate-300">
+                                <span>Tax Amount (<span id="tax-rate-label">7.5%</span>)</span>
+                                <span id="tax-value" class="font-display font-bold text-lg text-[#2563EB] dark:text-blue-400">₦7,500.00</span>
+                            </div>
+                            <div class="border-t border-blue-200 dark:border-slate-700 pt-4 flex justify-between items-center">
+                                <span class="font-bold text-[#0F2A4A] dark:text-white">Total Amount</span>
+                                <span id="tax-total" class="font-display font-extrabold text-2xl text-[#0F2A4A] dark:text-white">₦107,500.00</span>
+                            </div>
+                            <p id="tax-note" class="text-xs text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-zinc-900 rounded-xl p-3 border border-blue-100 dark:border-slate-700">Adding 7.5% tax on top of ₦100,000.00.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 6: FREE LEARNING RESOURCES ==================== -->
+        <section id="page-resources" class="page-view">
+            <div class="bg-[#EFF6FF] dark:bg-zinc-950 border-b border-blue-100 dark:border-slate-800 py-12">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">Free Library</span>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#0F2A4A] dark:text-white">Free Learning Resources</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">Search and preview our beginner-friendly cheat sheets, templates, guides, and checklists.</p>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+                <!-- Search & Filter Bar -->
+                <div class="flex flex-col md:flex-row gap-4 justify-between">
+                    <div class="relative flex-grow max-w-md">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input id="resource-search" type="text" oninput="renderResources()" placeholder="Search resources (e.g., VAT, Bakery, Budget)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-zinc-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setResourceCategory('All')" data-rcat="All" class="r-cat-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-[#1E40AF] text-white transition-colors">All</button>
+                        <button type="button" onclick="setResourceCategory('Cheat Sheets')" data-rcat="Cheat Sheets" class="r-cat-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">Cheat Sheets</button>
+                        <button type="button" onclick="setResourceCategory('Templates')" data-rcat="Templates" class="r-cat-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">Templates</button>
+                        <button type="button" onclick="setResourceCategory('Guides')" data-rcat="Guides" class="r-cat-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">Guides</button>
+                        <button type="button" onclick="setResourceCategory('Checklists')" data-rcat="Checklists" class="r-cat-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-slate-100 dark:bg-zinc-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-zinc-700 transition-colors">Checklists</button>
+                    </div>
+                </div>
+
+                <!-- Resource Cards Grid -->
+                <div id="resources-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 7: CONTACT US ==================== -->
+        <section id="page-contact" class="page-view">
+            <div class="bg-[#EFF6FF] dark:bg-zinc-950 border-b border-blue-100 dark:border-slate-800 py-12">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#2563EB] dark:text-blue-400">Contact Us</span>
+                    <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[#0F2A4A] dark:text-white">Have a Question? Say Hello!</h1>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl">Whether you’re stuck on a journal entry or want to suggest a new tutorial, we’d love to hear from you.</p>
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="grid lg:grid-cols-12 gap-8 items-start">
+                    <!-- Left Column: Contact Info Cards -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex items-start gap-4 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center shrink-0"><i data-lucide="mail" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="font-display font-bold text-[#0F2A4A] dark:text-white">Email Us</h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">hello@accountingmadesimple.edu</p>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex items-start gap-4 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center shrink-0"><i data-lucide="phone" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="font-display font-bold text-[#0F2A4A] dark:text-white">WhatsApp / Phone</h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">+234 (0) 800 123 4567</p>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex items-start gap-4 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="font-display font-bold text-[#0F2A4A] dark:text-white">Office Hours</h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">Monday – Friday, 9:00 AM – 5:00 PM (WAT)</p>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex items-start gap-4 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 flex items-center justify-center shrink-0"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+                            <div>
+                                <h3 class="font-display font-bold text-[#0F2A4A] dark:text-white">Location</h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">Abuja, Nigeria (Online Worldwide)</p>
+                            </div>
+                        </div>
+                        <div class="bg-[#EFF6FF] dark:bg-blue-950/40 border border-blue-100 dark:border-blue-800/60 rounded-2xl p-5 text-sm text-[#0F2A4A] dark:text-blue-100">
+                            <strong>Friendly Note:</strong> We reply to all student and small business messages within 1 business day.
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Validated Contact Form -->
+                    <div class="lg:col-span-7 bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                        <h2 class="font-display font-bold text-2xl text-[#0F2A4A] dark:text-white mb-6">Send Us a Message</h2>
+
+                        <div id="contact-success" class="hidden mb-6 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 p-4 flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"></i>
+                            <div class="text-sm text-emerald-900 dark:text-emerald-200">
+                                <strong>Message sent!</strong> Thank you for reaching out. Our team will get back to you soon.
+                            </div>
+                        </div>
+
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)" novalidate class="space-y-4">
+                            <div>
+                                <label for="c-name" class="block text-xs font-bold text-[#0F2A4A] dark:text-slate-200 mb-1">Full Name</label>
+                                <input id="c-name" type="text" placeholder="e.g., Amina Yusuf" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-black text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+                                <p id="err-name" class="hidden text-xs text-rose-600 dark:text-rose-400 mt-1">Please enter your full name.</p>
+                            </div>
+                            <div>
+                                <label for="c-email" class="block text-xs font-bold text-[#0F2A4A] dark:text-slate-200 mb-1">Email Address</label>
+                                <input id="c-email" type="email" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-black text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+                                <p id="err-email" class="hidden text-xs text-rose-600 dark:text-rose-400 mt-1">Please enter a valid email address.</p>
+                            </div>
+                            <div>
+                                <label for="c-topic" class="block text-xs font-bold text-[#0F2A4A] dark:text-slate-200 mb-1">Topic</label>
+                                <select id="c-topic" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm bg-white dark:bg-black text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+                                    <option value="Accounting Help">Accounting Help</option>
+                                    <option value="Auditing Question">Auditing Question</option>
+                                    <option value="Taxation & VAT">Taxation &amp; VAT</option>
+                                    <option value="Resource Request">Resource Request</option>
+                                    <option value="General Feedback">General Feedback</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="c-message" class="block text-xs font-bold text-[#0F2A4A] dark:text-slate-200 mb-1">Message</label>
+                                <textarea id="c-message" rows="4" placeholder="How can we help you today?" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-black text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]"></textarea>
+                                <p id="err-message" class="hidden text-xs text-rose-600 dark:text-rose-400 mt-1">Please write a short message (at least 10 characters).</p>
+                            </div>
+                            <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-[#1E40AF] hover:bg-[#0F2A4A] dark:bg-blue-600 dark:hover:bg-blue-500 text-white font-semibold text-sm shadow-sm transition-colors">
+                                <i data-lucide="send" class="w-4 h-4"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== RESOURCE PREVIEW MODAL ==================== -->
+    <div id="resource-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeResourceModal(event)">
+        <div class="bg-white dark:bg-zinc-900 border dark:border-slate-800 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden" onclick="event.stopPropagation()">
+            <div class="px-6 py-4 bg-[#0F2A4A] dark:bg-zinc-950 dark:border-b dark:border-slate-800 text-white flex items-center justify-between gap-4">
+                <div>
+                    <span id="modal-cat" class="text-[11px] font-bold uppercase tracking-wider text-blue-200"></span>
+                    <h3 id="modal-title" class="font-display font-bold text-lg"></h3>
+                </div>
+                <button type="button" onclick="closeResourceModal()" class="p-1.5 rounded-lg hover:bg-white/10 transition-colors" aria-label="Close modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-400"></p>
+                <pre id="modal-preview" class="bg-[#EFF6FF] dark:bg-black border border-blue-200 dark:border-slate-800 rounded-xl p-4 text-xs sm:text-sm font-mono text-[#0F2A4A] dark:text-blue-100 whitespace-pre-wrap leading-relaxed"></pre>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeResourceModal()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-zinc-800">Close</button>
+                    <button type="button" onclick="triggerDownloadToast()" class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#1E40AF] hover:bg-[#0F2A4A] dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-sm font-semibold transition-colors">
+                        <i data-lucide="download" class="w-4 h-4"></i> Download Free Copy
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-[#0F2A4A] dark:bg-zinc-900 dark:border dark:border-slate-700 text-white px-5 py-3.5 rounded-xl shadow-xl flex items-center gap-2.5 text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+        <span id="toast-msg">Download started!</span>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-[#0F2A4A] dark:bg-zinc-950 border-t border-transparent dark:border-slate-800 text-blue-100 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-[#2563EB] flex items-center justify-center text-white">
+                            <i data-lucide="calculator" class="w-4 h-4"></i>
+                        </div>
+                        <span class="font-display font-extrabold text-white text-lg">Accounting Made Simple</span>
+                    </div>
+                    <p class="text-sm text-blue-200/90 leading-relaxed">Free, plain-English education for accounting, auditing, taxation, IFRS, and financial management.</p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button type="button" onclick="navigateTo('home')" class="hover:text-white transition-colors">Home</button></li>
+                        <li><button type="button" onclick="navigateTo('about')" class="hover:text-white transition-colors">About Us</button></li>
+                        <li><button type="button" onclick="navigateTo('accounting')" class="hover:text-white transition-colors">Accounting Tutorials</button></li>
+                        <li><button type="button" onclick="navigateTo('auditing')" class="hover:text-white transition-colors">Auditing Tutorials</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">More Pages</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><button type="button" onclick="navigateTo('taxation')" class="hover:text-white transition-colors">Taxation</button></li>
+                        <li><button type="button" onclick="navigateTo('resources')" class="hover:text-white transition-colors">Free Learning Resources</button></li>
+                        <li><button type="button" onclick="navigateTo('contact')" class="hover:text-white transition-colors">Contact Us</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-3">Topics</h4>
+                    <ul class="space-y-2 text-sm text-blue-200/90">
+                        <li>Double-Entry &amp; Balance Sheet</li>
+                        <li>Auditing &amp; Internal Controls</li>
+                        <li>VAT, PIT &amp; Company Tax</li>
+                        <li>IFRS &amp; Financial Management</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blue-200/80">
+                <span>&copy; 2026 Accounting Made Simple. All rights reserved.</span>
+                <span>Made for learners, students &amp; small business owners.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // -------- 0. LIGHT / DARK MODE TOGGLE --------
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('ams-theme', isDark ? 'dark' : 'light');
+            lucide.createIcons();
+        }
+
+        // -------- 1. SPA NAVIGATION & MOBILE MENU --------
+        let currentPage = 'home';
+
+        function navigateTo(pageId) {
+            currentPage = pageId;
+            document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById('page-' + pageId);
+            if (target) target.classList.add('active');
+
+            // Update desktop active link style
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const isActive = btn.dataset.nav === pageId;
+                btn.classList.toggle('bg-[#EFF6FF]', isActive);
+                btn.classList.toggle('dark:bg-blue-950/60', isActive);
+                btn.classList.toggle('text-[#1E40AF]', isActive);
+                btn.classList.toggle('dark:text-blue-300', isActive);
+                btn.classList.toggle('text-slate-600', !isActive);
+                btn.classList.toggle('dark:text-slate-300', !isActive);
+                btn.classList.toggle('hover:text-[#1E40AF]', !isActive);
+                btn.classList.toggle('dark:hover:text-blue-300', !isActive);
+                btn.classList.toggle('hover:bg-slate-100', !isActive);
+                btn.classList.toggle('dark:hover:bg-zinc-800', !isActive);
+            });
+
+            // Update mobile active link style
+            document.querySelectorAll('.mobile-nav-link').forEach(btn => {
+                const isActive = btn.dataset.navMobile === pageId;
+                btn.classList.toggle('bg-[#EFF6FF]', isActive);
+                btn.classList.toggle('dark:bg-blue-950/60', isActive);
+                btn.classList.toggle('text-[#1E40AF]', isActive);
+                btn.classList.toggle('dark:text-blue-300', isActive);
+                btn.classList.toggle('text-slate-700', !isActive);
+                btn.classList.toggle('dark:text-slate-300', !isActive);
+            });
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (!mobileMenu.classList.contains('hidden')) {
+                toggleMobileMenu();
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            const btn = document.getElementById('mobile-menu-btn');
+            const isHidden = menu.classList.toggle('hidden');
+            openIcon.classList.toggle('hidden', !isHidden);
+            closeIcon.classList.toggle('hidden', isHidden);
+            btn.setAttribute('aria-expanded', String(!isHidden));
+        }
+
+        // -------- 2. ACCORDION TOGGLE --------
+        function toggleAccordion(btn) {
+            const item = btn.closest('.accordion-item');
+            if (item) item.classList.toggle('open');
+        }
+
+        // -------- 3. HERO ACCOUNTING EQUATION CHECKER --------
+        function formatNum(num) {
+            return Number(num || 0).toLocaleString('en-US');
+        }
+
+        function checkEquation() {
+            const assets = parseFloat(document.getElementById('eq-assets').value) || 0;
+            const liabilities = parseFloat(document.getElementById('eq-liabilities').value) || 0;
+            const equity = parseFloat(document.getElementById('eq-equity').value) || 0;
+            const rhs = liabilities + equity;
+            const diff = assets - rhs;
+
+            const box = document.getElementById('eq-result');
+            const status = document.getElementById('eq-status');
+            const summary = document.getElementById('eq-summary');
+            const icon = document.getElementById('eq-icon');
+
+            if (Math.abs(diff) < 0.01) {
+                box.className = 'rounded-xl p-4 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-between gap-3';
+                status.className = 'text-sm font-bold text-emerald-800 dark:text-emerald-300';
+                status.textContent = 'Balanced!';
+                summary.className = 'text-xs text-emerald-700 dark:text-emerald-400 font-medium mt-0.5';
+                summary.textContent = `₦${formatNum(assets)} = ₦${formatNum(liabilities)} + ₦${formatNum(equity)}`;
+                icon.setAttribute('data-lucide', 'check-circle-2');
+                icon.className = 'w-6 h-6 text-emerald-600 dark:text-emerald-400 shrink-0';
+            } else {
+                box.className = 'rounded-xl p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 flex items-center justify-between gap-3';
+                status.className = 'text-sm font-bold text-rose-800 dark:text-rose-300';
+                status.textContent = `Not Balanced (Off by ₦${formatNum(Math.abs(diff))})`;
+                summary.className = 'text-xs text-rose-700 dark:text-rose-400 font-medium mt-0.5';
+                summary.textContent = `₦${formatNum(assets)} ≠ ₦${formatNum(liabilities)} + ₦${formatNum(equity)} (₦${formatNum(rhs)})`;
+                icon.setAttribute('data-lucide', 'alert-circle');
+                icon.className = 'w-6 h-6 text-rose-600 dark:text-rose-400 shrink-0';
+            }
+            lucide.createIcons();
+        }
+
+        // -------- 4. ACCOUNTING PROGRESS TRACKER --------
+        function updateLessonProgress() {
+            const checks = document.querySelectorAll('.lesson-check');
+            const done = Array.from(checks).filter(c => c.checked).length;
+            const total = checks.length;
+            const pct = Math.round((done / total) * 100);
+            document.getElementById('lesson-progress-text').textContent = `${done} / ${total} Completed (${pct}%)`;
+            document.getElementById('lesson-progress-bar').style.width = `${pct}%`;
+        }
+
+        // -------- 5. JOURNAL ENTRY CHEAT TABLE --------
+        const journalEntries = [
+            { cat: 'Sales', tx: 'Sold bread for ₦25,000 cash', dr: 'Cash (₦25,000)', cr: 'Sales Income (₦25,000)', why: 'Cash went up and income went up.' },
+            { cat: 'Sales', tx: 'Sold cakes on credit to a café (₦40,000)', dr: 'Accounts Receivable (₦40,000)', cr: 'Sales Income (₦40,000)', why: 'Customer promises to pay later.' },
+            { cat: 'Expenses', tx: 'Paid shop rent of ₦50,000', dr: 'Rent Expense (₦50,000)', cr: 'Cash (₦50,000)', why: 'Rent cost went up; cash went down.' },
+            { cat: 'Expenses', tx: 'Bought flour & sugar for ₦18,000', dr: 'Inventory / Supplies (₦18,000)', cr: 'Cash (₦18,000)', why: 'Spent cash to stock ingredients.' },
+            { cat: 'Assets', tx: 'Bought a new oven for ₦320,000', dr: 'Equipment (₦320,000)', cr: 'Cash (₦320,000)', why: 'Traded cash for a long-term asset.' },
+            { cat: 'Loans', tx: 'Received a bank loan of ₦150,000', dr: 'Cash (₦150,000)', cr: 'Bank Loan (₦150,000)', why: 'Cash went up, and debt went up.' },
+            { cat: 'Loans', tx: 'Repaid ₦30,000 of the bank loan', dr: 'Bank Loan (₦30,000)', cr: 'Cash (₦30,000)', why: 'Debt shrunk and cash went down.' }
+        ];
+
+        function filterJournal(cat) {
+            document.querySelectorAll('.j-filter-btn').forEach(btn => {
+                const active = btn.dataset.jfilter === cat;
+                btn.classList.toggle('bg-[#1E40AF]', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('bg-slate-100', !active);
+                btn.classList.toggle('dark:bg-zinc-800', !active);
+                btn.classList.toggle('text-slate-700', !active);
+                btn.classList.toggle('dark:text-slate-300', !active);
+            });
+            const tbody = document.getElementById('journal-tbody');
+            const rows = cat === 'All' ? journalEntries : journalEntries.filter(e => e.cat === cat);
+            tbody.innerHTML = rows.map(r => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-zinc-800/60">
+                    <td class="p-3 font-medium text-[#0F2A4A] dark:text-white">${r.tx}</td>
+                    <td class="p-3 font-semibold text-emerald-700 dark:text-emerald-400">${r.dr}</td>
+                    <td class="p-3 font-semibold text-[#1E40AF] dark:text-blue-400">${r.cr}</td>
+                    <td class="p-3 text-slate-600 dark:text-slate-400">${r.why}</td>
+                </tr>
+            `).join('');
+        }
+
+        // -------- 6. AUDIT CHECKLIST PROGRESS --------
+        function updateAuditProgress() {
+            const checks = document.querySelectorAll('.audit-check');
+            const done = Array.from(checks).filter(c => c.checked).length;
+            const total = checks.length;
+            const pct = Math.round((done / total) * 100);
+            document.getElementById('audit-progress-text').textContent = `${done} / ${total} Done`;
+            document.getElementById('audit-progress-bar').style.width = `${pct}%`;
+        }
+
+        // -------- 7. TAX / VAT ESTIMATOR --------
+        let taxCurrency = '₦';
+        let taxMode = 'exclusive';
+
+        function setCurrency(symbol) {
+            taxCurrency = symbol;
+            document.querySelectorAll('.tax-curr-symbol').forEach(el => el.textContent = symbol);
+            document.getElementById('curr-ngn').className = symbol === '₦'
+                ? 'px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-zinc-950 text-[#0F2A4A] dark:text-white shadow-sm'
+                : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
+            document.getElementById('curr-usd').className = symbol === '$'
+                ? 'px-3 py-1 rounded-lg text-xs font-bold bg-white dark:bg-zinc-950 text-[#0F2A4A] dark:text-white shadow-sm'
+                : 'px-3 py-1 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
+            calculateTax();
+        }
+
+        function setTaxAmount(val) {
+            document.getElementById('tax-amount').value = val;
+            calculateTax();
+        }
+
+        function setTaxMode(mode) {
+            taxMode = mode;
+            const exBtn = document.getElementById('mode-exclusive');
+            const inBtn = document.getElementById('mode-inclusive');
+            if (mode === 'exclusive') {
+                exBtn.className = 'py-2.5 px-3 rounded-lg text-xs font-bold bg-[#1E40AF] text-white transition-colors';
+                inBtn.className = 'py-2.5 px-3 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#0F2A4A] dark:hover:text-white transition-colors';
+            } else {
+                inBtn.className = 'py-2.5 px-3 rounded-lg text-xs font-bold bg-[#1E40AF] text-white transition-colors';
+                exBtn.className = 'py-2.5 px-3 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#0F2A4A] dark:hover:text-white transition-colors';
+            }
+            calculateTax();
+        }
+
+        function fmtMoney(n) {
+            return taxCurrency + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function calculateTax() {
+            const amount = Math.max(0, parseFloat(document.getElementById('tax-amount').value) || 0);
+            const rate = parseFloat(document.getElementById('tax-rate').value) || 0;
+            document.getElementById('tax-rate-display').textContent = `${rate}%`;
+            document.getElementById('tax-rate-label').textContent = `${rate}%`;
+
+            let net, tax, total;
+            if (taxMode === 'exclusive') {
+                net = amount;
+                tax = amount * (rate / 100);
+                total = net + tax;
+                document.getElementById('tax-note').textContent = `Adding ${rate}% tax on top of ${fmtMoney(amount)}.`;
+            } else {
+                total = amount;
+                net = amount / (1 + rate / 100);
+                tax = total - net;
+                document.getElementById('tax-note').textContent = `Extracting ${rate}% tax already included inside ${fmtMoney(amount)}.`;
+            }
+
+            document.getElementById('tax-net').textContent = fmtMoney(net);
+            document.getElementById('tax-value').textContent = fmtMoney(tax);
+            document.getElementById('tax-total').textContent = fmtMoney(total);
+        }
+
+        // -------- 8. FREE LEARNING RESOURCES --------
+        const resourcesData = [
+            { id: 1, title: 'Debit & Credit Cheat Sheet', category: 'Cheat Sheets', format: 'PDF • 1 Page', desc: 'The DEAD CLIC rule on one printable sheet.', preview: 'DEAD = Debit increases:\n• Expenses (Rent, Flour)\n• Assets (Cash, Oven)\n• Drawings\n\nCLIC = Credit increases:\n• Liabilities (Loans)\n• Income (Sales)\n• Capital' },
+            { id: 2, title: 'Monthly Budget Template', category: 'Templates', format: 'Excel / Sheet', desc: 'Track monthly income, bills, and savings easily.', preview: 'Category        | Planned  | Actual\nSales Income    | ₦500,000 | ₦540,000\nRent & Bills    | ₦120,000 | ₦120,000\nSupplies        | ₦180,000 | ₦165,000\nNET SAVINGS     | ₦200,000 | ₦255,000' },
+            { id: 3, title: "Mama Tunde's Bakery Full Case Study", category: 'Guides', format: 'PDF • 4 Pages', desc: 'Follow a real bakery from buying flour to monthly profit.', preview: 'Month 1 Summary:\nFlour & Sugar: ₦80,000\nBakery Oven:   ₦320,000\nCash in Till:  ₦100,000\nBank Loan:     ₦150,000\nMonthly Profit: ₦120,000' },
+            { id: 4, title: 'VAT Quick Guide', category: 'Guides', format: 'PDF • 2 Pages', desc: 'Plain-English guide to charging and remitting 7.5% VAT.', preview: 'Sale Price: ₦100,000\nVAT (7.5%):  ₦7,500\nTotal Paid: ₦107,500\n\nTip: Always keep the VAT slice in a separate folder!' },
+            { id: 5, title: 'Audit Prep Checklist', category: 'Checklists', format: 'PDF • 1 Page', desc: '10 simple items to gather before an auditor visits.', preview: '[ ] Numbered sales receipts\n[ ] Bank statements (12 months)\n[ ] Inventory count sheet\n[ ] Supplier invoices\n[ ] Payroll summary' },
+            { id: 6, title: 'IFRS Key Terms Glossary', category: 'Cheat Sheets', format: 'PDF • 2 Pages', desc: 'Global accounting terms explained in one sentence each.', preview: '• IFRS 15: Count sales when delivered.\n• IFRS 16: Show long-term leases on the Balance Sheet.\n• IAS 1: Keep reports clean and comparable.' },
+            { id: 7, title: 'Balance Sheet Template', category: 'Templates', format: 'Excel / Sheet', desc: 'Plug in your own Assets, Liabilities, and Equity.', preview: 'ASSETS\nCash:       ₦100,000\nInventory:   ₦80,000\nEquipment:  ₦320,000\nTOTAL:      ₦500,000\n\nLIABILITIES + EQUITY = ₦500,000' },
+            { id: 8, title: 'Profit & Loss Starter Sheet', category: 'Templates', format: 'Excel / Sheet', desc: 'Simple monthly Sales minus Expenses tracker.', preview: 'Sales Revenue:       ₦450,000\nCost of Ingredients: (₦180,000)\nGross Profit:        ₦270,000\nRent & Wages:        (₦150,000)\nNET PROFIT:          ₦120,000' },
+            { id: 9, title: 'Tax Calendar Guide', category: 'Checklists', format: 'PDF • 1 Page', desc: 'Never miss monthly VAT, PAYE, or annual filing dates.', preview: 'Monthly (by 21st): File & remit VAT\nMonthly (by 10th): Remit staff PAYE\nAnnual: File Company Income Tax return' },
+            { id: 10, title: 'Financial Ratios Made Simple', category: 'Cheat Sheets', format: 'PDF • 1 Page', desc: '4 quick health-check ratios for any small business.', preview: '• Profit Margin = Profit ÷ Sales\n• Current Ratio = Current Assets ÷ Current Debts\n• Working Capital = Current Assets − Current Debts' }
+        ];
+
+        let activeResourceCat = 'All';
+
+        function setResourceCategory(cat) {
+            activeResourceCat = cat;
+            document.querySelectorAll('.r-cat-btn').forEach(btn => {
+                const active = btn.dataset.rcat === cat;
+                btn.classList.toggle('bg-[#1E40AF]', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('bg-slate-100', !active);
+                btn.classList.toggle('dark:bg-zinc-800', !active);
+                btn.classList.toggle('text-slate-700', !active);
+                btn.classList.toggle('dark:text-slate-300', !active);
+            });
+            renderResources();
+        }
+
+        function renderResources() {
+            const q = (document.getElementById('resource-search').value || '').toLowerCase();
+            const grid = document.getElementById('resources-grid');
+            const filtered = resourcesData.filter(item => {
+                const matchCat = activeResourceCat === 'All' || item.category === activeResourceCat;
+                const matchText = item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.category.toLowerCase().includes(q);
+                return matchCat && matchText;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 dark:text-slate-400 text-sm">No resources match your search. Try another word!</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(r => `
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm hover:border-blue-300 dark:hover:border-blue-600 transition-all flex flex-col">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="px-2.5 py-1 rounded-full bg-[#EFF6FF] dark:bg-blue-950/60 text-[#1E40AF] dark:text-blue-300 text-[11px] font-bold">${r.category}</span>
+                        <span class="text-[11px] font-medium text-slate-400">${r.format}</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-[#0F2A4A] dark:text-white">${r.title}</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 flex-grow">${r.desc}</p>
+                    <button type="button" onclick="openResourceModal(${r.id})" class="mt-5 w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-[#EFF6FF] dark:bg-blue-950/60 hover:bg-[#1E40AF] dark:hover:bg-blue-600 text-[#1E40AF] dark:text-blue-300 hover:text-white dark:hover:text-white font-semibold text-sm transition-colors">
+                        <i data-lucide="eye" class="w-4 h-4"></i> Preview
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function openResourceModal(id) {
+            const item = resourcesData.find(r => r.id === id);
+            if (!item) return;
+            document.getElementById('modal-cat').textContent = item.category + ' • ' + item.format;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-desc').textContent = item.desc;
+            document.getElementById('modal-preview').textContent = item.preview;
+            document.getElementById('resource-modal').classList.remove('hidden');
+        }
+
+        function closeResourceModal() {
+            document.getElementById('resource-modal').classList.add('hidden');
+        }
+
+        let toastTimer = null;
+        function triggerDownloadToast() {
+            closeResourceModal();
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = 'Simulated download started — saved to your device!';
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        // -------- 9. CONTACT FORM VALIDATION --------
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('c-name').value.trim();
+            const email = document.getElementById('c-email').value.trim();
+            const msg = document.getElementById('c-message').value.trim();
+
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            document.getElementById('err-name').classList.toggle('hidden', name.length >= 2);
+            document.getElementById('err-email').classList.toggle('hidden', emailOk);
+            document.getElementById('err-message').classList.toggle('hidden', msg.length >= 10);
+
+            if (name.length >= 2 && emailOk && msg.length >= 10) {
+                document.getElementById('contact-success').classList.remove('hidden');
+                document.getElementById('contact-form').reset();
+            } else {
+                document.getElementById('contact-success').classList.add('hidden');
+            }
+        }
+
+        // -------- 10. INITIALIZE ON LOAD --------
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            navigateTo('home');
+            checkEquation();
+            updateLessonProgress();
+            filterJournal('All');
+            updateAuditProgress();
+            calculateTax();
+            renderResources();
+        });
+    </script>
+</body>
+</html>
