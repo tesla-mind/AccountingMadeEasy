@@ -3,33 +3,35 @@
 @tailwind utilities;
 
 :root {
-  --bg-page: #FFFBF7;
+  --bg-page: #F8FAFC;
   --bg-surface: #FFFFFF;
-  --bg-surface-alt: #FFF3E8;
-  --bg-accent-soft: #FFE4CC;
-  --border-color: #F6D8BC;
-  --text-main: #2D2926;
-  --text-muted: #5C534C;
-  --accent: #F4A261;
-  --accent-hover: #E98F47;
+  --bg-surface-alt: #EFF6FF;
+  --bg-accent-soft: #DBEAFE;
+  --border-color: #CBD5E1;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
   --accent-text: #FFFFFF;
-  --accent-dark: #B45309;
+  --accent-dark: #1E40AF;
   --font-heading: var(--font-poppins), sans-serif;
   --font-body: var(--font-poppins), sans-serif;
-  --radius-card: 16px;
-  --shadow-card: 0 4px 20px -2px rgba(244, 162, 97, 0.12);
+  --radius-card: 24px;
+  --shadow-card: 0 4px 20px -2px rgba(37, 99, 235, 0.10);
   color-scheme: light;
 }
 
 [data-mode="dark"] {
-  --bg-page: #12100E;
-  --bg-surface: #1D1916;
-  --bg-surface-alt: #26201B;
-  --bg-accent-soft: rgba(244, 162, 97, 0.18);
-  --border-color: #3A312A;
-  --text-main: #F6F1EC;
-  --text-muted: #B8ACA1;
-  --accent-dark: #F8B982;
+  --bg-page: #0B1120;
+  --bg-surface: #111827;
+  --bg-surface-alt: #172554;
+  --bg-accent-soft: rgba(59, 130, 246, 0.22);
+  --border-color: #1E293B;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --accent: #3B82F6;
+  --accent-hover: #60A5FA;
+  --accent-dark: #93C5FD;
   --shadow-card: 0 8px 24px -4px rgba(0, 0, 0, 0.55);
   color-scheme: dark;
 }
@@ -48,7 +50,32 @@ body {
   background-color: var(--bg-page);
   color: var(--text-main);
   font-family: var(--font-body);
+  background-image:
+    radial-gradient(at 10% 10%, rgba(59, 130, 246, 0.16) 0px, transparent 50%),
+    radial-gradient(at 90% 15%, rgba(96, 165, 250, 0.14) 0px, transparent 45%),
+    radial-gradient(at 50% 85%, rgba(147, 197, 253, 0.18) 0px, transparent 55%);
+  background-attachment: fixed;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body[data-mode="dark"] {
+  background-image:
+    radial-gradient(at 10% 10%, rgba(37, 99, 235, 0.25) 0px, transparent 50%),
+    radial-gradient(at 90% 15%, rgba(59, 130, 246, 0.18) 0px, transparent 45%),
+    radial-gradient(at 50% 85%, rgba(30, 64, 175, 0.22) 0px, transparent 55%);
+}
+
+header {
+  background-color: rgba(255, 255, 255, 0.62) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 4px 20px -6px rgba(37, 99, 235, 0.12);
+}
+
+body[data-mode="dark"] header {
+  background-color: rgba(15, 23, 42, 0.62) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16) !important;
 }
 
 h1,
@@ -68,16 +95,45 @@ button {
 }
 
 .surface-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 10px 30px -10px rgba(37, 99, 235, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.surface-card:hover {
+  transform: translateY(-2px);
+  background-color: rgba(255, 255, 255, 0.72);
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+body[data-mode="dark"] .surface-card {
+  background-color: rgba(17, 24, 39, 0.56);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body[data-mode="dark"] .surface-card:hover {
+  background-color: rgba(30, 41, 59, 0.66);
+  border-color: rgba(96, 165, 250, 0.4);
 }
 
 .surface-alt {
-  background-color: var(--bg-surface-alt);
-  border: 1px solid var(--border-color);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(219, 234, 254, 0.48));
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
   border-radius: var(--radius-card);
+  box-shadow: 0 12px 36px -12px rgba(37, 99, 235, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+body[data-mode="dark"] .surface-alt {
+  background: linear-gradient(135deg, rgba(23, 37, 84, 0.58), rgba(30, 41, 59, 0.48));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: 0 12px 36px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .badge-soft {
@@ -118,17 +174,26 @@ button {
 }
 
 .mui-mode-toggle {
-  border: 1px solid var(--border-color);
   border-radius: 9999px;
-  background-color: var(--bg-surface);
   color: var(--text-main);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .mui-mode-toggle:hover {
-  border-color: var(--accent);
-  box-shadow: 0 2px 6px rgba(244, 162, 97, 0.2);
+  background-color: rgba(219, 234, 254, 0.6);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+body[data-mode="dark"] .mui-mode-toggle {
+  background-color: rgba(17, 24, 39, 0.6);
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+body[data-mode="dark"] .mui-mode-toggle:hover {
+  background-color: rgba(30, 41, 59, 0.75);
+  border-color: rgba(96, 165, 250, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {

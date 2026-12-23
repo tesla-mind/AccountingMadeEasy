@@ -1,5 +1,6 @@
 export const siteInfo = {
   name: "Accounting Made Simple",
+
   tagline: "Learn Clearly. Practice Confidently.",
   description:
     "Plain-language lessons in Accounting, Auditing, Taxation, IFRS, and Financial Management built for students and professionals.",

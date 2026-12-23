@@ -1,7 +1,8 @@
+import "./globals.css";
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import Navbar from "@/components/Navbar";
 import SiteShell from "@/components/site-shell";
-import "./globals.css";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -22,6 +23,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={poppins.variable}>
       <body className="flex min-h-screen flex-col">
+        <Navbar />
         <SiteShell>{children}</SiteShell>
       </body>
     </html>
