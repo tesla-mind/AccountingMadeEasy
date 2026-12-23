@@ -125,7 +125,7 @@ export default function Navbar() {
                     "& .MuiSwitch-thumb": { width: 18, height: 18 },
                     "& .MuiSwitch-track": {
                       borderRadius: 12,
-                      backgroundColor: "#CBD5E1",
+                      backgroundColor: "var(--border-color)",
                       opacity: 1,
                     },
                   }}
